@@ -1,0 +1,730 @@
+{
+  "cells": [
+    {
+      "agent": "explorer",
+      "model": "gpt-5.6-luna",
+      "runs": 4,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.1833125,
+      "wall_s": 9.75,
+      "tool_calls": 1.5
+    },
+    {
+      "agent": "explorer",
+      "model": "claude-sonnet-5.5",
+      "runs": 4,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.28811,
+      "wall_s": 10.1,
+      "tool_calls": 2
+    },
+    {
+      "agent": "explorer",
+      "model": "claude-haiku-5.5",
+      "runs": 4,
+      "quality": 0.875,
+      "pass_rate": 0.75,
+      "credits": 0.0240625,
+      "wall_s": 11.075,
+      "tool_calls": 2.5
+    },
+    {
+      "agent": "explorer",
+      "model": "minimax-m2.5",
+      "runs": 4,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.42734000000000005,
+      "wall_s": 27.225,
+      "tool_calls": 5.25
+    },
+    {
+      "agent": "explorer",
+      "model": "auto",
+      "runs": 4,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.1980325,
+      "wall_s": 12.125,
+      "tool_calls": 2
+    },
+    {
+      "agent": "explorer",
+      "model": "amazon-ergo",
+      "runs": 4,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.62607,
+      "wall_s": 18.875,
+      "tool_calls": 3.25
+    },
+    {
+      "agent": "explorer",
+      "model": "qwen3-coder-next",
+      "runs": 4,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.07263750000000001,
+      "wall_s": 29.9,
+      "tool_calls": 6.25
+    },
+    {
+      "agent": "explorer",
+      "model": "glm-5",
+      "runs": 4,
+      "quality": 0.79175,
+      "pass_rate": 0.5,
+      "credits": 0.502715,
+      "wall_s": 21.175,
+      "tool_calls": 4.5
+    },
+    {
+      "agent": "researcher",
+      "model": "auto",
+      "runs": 4,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.169425,
+      "wall_s": 8.475,
+      "tool_calls": 0.75
+    },
+    {
+      "agent": "researcher",
+      "model": "claude-sonnet-5.5",
+      "runs": 4,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.3214725,
+      "wall_s": 9.1,
+      "tool_calls": 1.25
+    },
+    {
+      "agent": "researcher",
+      "model": "claude-haiku-5.5",
+      "runs": 4,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.0283225,
+      "wall_s": 11.4,
+      "tool_calls": 2.25
+    },
+    {
+      "agent": "researcher",
+      "model": "gpt-5.6-luna",
+      "runs": 4,
+      "quality": 0.875,
+      "pass_rate": 0.75,
+      "credits": 0.2445525,
+      "wall_s": 12.225,
+      "tool_calls": 3
+    },
+    {
+      "agent": "researcher",
+      "model": "amazon-ergo",
+      "runs": 4,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.6707675000000001,
+      "wall_s": 15.3,
+      "tool_calls": 2.25
+    },
+    {
+      "agent": "researcher",
+      "model": "glm-5",
+      "runs": 4,
+      "quality": 0.875,
+      "pass_rate": 0.75,
+      "credits": 0.47877000000000003,
+      "wall_s": 14.475,
+      "tool_calls": 2
+    },
+    {
+      "agent": "researcher",
+      "model": "qwen3-coder-next",
+      "runs": 4,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.0427375,
+      "wall_s": 17.175,
+      "tool_calls": 1
+    },
+    {
+      "agent": "researcher",
+      "model": "minimax-m2.5",
+      "runs": 4,
+      "quality": 0.875,
+      "pass_rate": 0.75,
+      "credits": 0.2774775,
+      "wall_s": 20.175,
+      "tool_calls": 2.75
+    },
+    {
+      "agent": "coder",
+      "model": "auto",
+      "runs": 4,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.3283975,
+      "wall_s": 14.2,
+      "tool_calls": 3.5
+    },
+    {
+      "agent": "coder",
+      "model": "claude-sonnet-5.5",
+      "runs": 4,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.48807,
+      "wall_s": 17.3,
+      "tool_calls": 3.75
+    },
+    {
+      "agent": "coder",
+      "model": "claude-haiku-5.5",
+      "runs": 3,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.04213666666666667,
+      "wall_s": 22.3,
+      "tool_calls": 6
+    },
+    {
+      "agent": "coder",
+      "model": "amazon-ergo",
+      "runs": 3,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.91776,
+      "wall_s": 33.06666666666666,
+      "tool_calls": 8.666666666666666
+    },
+    {
+      "agent": "coder",
+      "model": "gpt-5.6-luna",
+      "runs": 4,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.314945,
+      "wall_s": 18.9,
+      "tool_calls": 6.5
+    },
+    {
+      "agent": "coder",
+      "model": "glm-5",
+      "runs": 4,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.8878725,
+      "wall_s": 42.95,
+      "tool_calls": 5
+    },
+    {
+      "agent": "coder",
+      "model": "qwen3-coder-next",
+      "runs": 4,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.1059775,
+      "wall_s": 31.85,
+      "tool_calls": 4.75
+    },
+    {
+      "agent": "coder",
+      "model": "minimax-m2.5",
+      "runs": 4,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.35085500000000003,
+      "wall_s": 46.650000000000006,
+      "tool_calls": 4
+    },
+    {
+      "agent": "tester",
+      "model": "auto",
+      "runs": 3,
+      "quality": 0.6666666666666666,
+      "pass_rate": 0.6666666666666666,
+      "credits": 0.46540333333333334,
+      "wall_s": 17.166666666666668,
+      "tool_calls": 4
+    },
+    {
+      "agent": "tester",
+      "model": "claude-sonnet-5.5",
+      "runs": 3,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.6599233333333333,
+      "wall_s": 28.566666666666666,
+      "tool_calls": 4.333333333333333
+    },
+    {
+      "agent": "tester",
+      "model": "claude-haiku-5.5",
+      "runs": 3,
+      "quality": 0.6666666666666666,
+      "pass_rate": 0.6666666666666666,
+      "credits": 0.040676666666666667,
+      "wall_s": 27.933333333333334,
+      "tool_calls": 5.333333333333333
+    },
+    {
+      "agent": "tester",
+      "model": "minimax-m2.5",
+      "runs": 2,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.41842,
+      "wall_s": 47.25,
+      "tool_calls": 4.5
+    },
+    {
+      "agent": "tester",
+      "model": "amazon-ergo",
+      "runs": 2,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 1.360995,
+      "wall_s": 50.45,
+      "tool_calls": 9.5
+    },
+    {
+      "agent": "tester",
+      "model": "gpt-5.6-luna",
+      "runs": 2,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.36571,
+      "wall_s": 24.700000000000003,
+      "tool_calls": 9
+    },
+    {
+      "agent": "tester",
+      "model": "glm-5",
+      "runs": 1,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 1.4554,
+      "wall_s": 70.0,
+      "tool_calls": 9
+    },
+    {
+      "agent": "tester",
+      "model": "qwen3-coder-next",
+      "runs": 2,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.10863,
+      "wall_s": 23.65,
+      "tool_calls": 5
+    },
+    {
+      "agent": "reviewer",
+      "model": "auto",
+      "runs": 3,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.16305666666666668,
+      "wall_s": 13.133333333333333,
+      "tool_calls": 1
+    },
+    {
+      "agent": "reviewer",
+      "model": "claude-sonnet-5.5",
+      "runs": 4,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.3031475,
+      "wall_s": 13.975,
+      "tool_calls": 1.5
+    },
+    {
+      "agent": "reviewer",
+      "model": "amazon-ergo",
+      "runs": 4,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.7062075,
+      "wall_s": 29.825,
+      "tool_calls": 3.75
+    },
+    {
+      "agent": "reviewer",
+      "model": "claude-haiku-5.5",
+      "runs": 3,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.023453333333333333,
+      "wall_s": 11.166666666666666,
+      "tool_calls": 1.3333333333333333
+    },
+    {
+      "agent": "reviewer",
+      "model": "minimax-m2.5",
+      "runs": 4,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.1567175,
+      "wall_s": 18.3,
+      "tool_calls": 1.25
+    },
+    {
+      "agent": "reviewer",
+      "model": "qwen3-coder-next",
+      "runs": 4,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.037085,
+      "wall_s": 16.1,
+      "tool_calls": 1
+    },
+    {
+      "agent": "reviewer",
+      "model": "glm-5",
+      "runs": 3,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.3077933333333333,
+      "wall_s": 12.966666666666667,
+      "tool_calls": 1
+    },
+    {
+      "agent": "reviewer",
+      "model": "gpt-5.6-luna",
+      "runs": 2,
+      "quality": 0.5,
+      "pass_rate": 0,
+      "credits": 0.34697,
+      "wall_s": 24.6,
+      "tool_calls": 9
+    },
+    {
+      "agent": "doc-writer",
+      "model": "claude-sonnet-5.5",
+      "runs": 2,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.596635,
+      "wall_s": 18.6,
+      "tool_calls": 4
+    },
+    {
+      "agent": "doc-writer",
+      "model": "auto",
+      "runs": 1,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.5574,
+      "wall_s": 26.4,
+      "tool_calls": 4
+    },
+    {
+      "agent": "doc-writer",
+      "model": "gpt-5.6-luna",
+      "runs": 1,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.49042,
+      "wall_s": 26.1,
+      "tool_calls": 11
+    },
+    {
+      "agent": "doc-writer",
+      "model": "claude-haiku-5.5",
+      "runs": 3,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.04321,
+      "wall_s": 26.200000000000003,
+      "tool_calls": 7.666666666666667
+    },
+    {
+      "agent": "doc-writer",
+      "model": "amazon-ergo",
+      "runs": 1,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 1.0521,
+      "wall_s": 35.7,
+      "tool_calls": 18
+    },
+    {
+      "agent": "doc-writer",
+      "model": "glm-5",
+      "runs": 3,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.9733200000000001,
+      "wall_s": 41.6,
+      "tool_calls": 9.333333333333334
+    },
+    {
+      "agent": "doc-writer",
+      "model": "qwen3-coder-next",
+      "runs": 2,
+      "quality": 0.6665,
+      "pass_rate": 0.5,
+      "credits": 0.148225,
+      "wall_s": 52.5,
+      "tool_calls": 12.5
+    },
+    {
+      "agent": "doc-writer",
+      "model": "minimax-m2.5",
+      "runs": 1,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.36747,
+      "wall_s": 58.3,
+      "tool_calls": 4
+    },
+    {
+      "agent": "git-ops",
+      "model": "gpt-5.6-luna",
+      "runs": 2,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.238805,
+      "wall_s": 19.8,
+      "tool_calls": 3.5
+    },
+    {
+      "agent": "git-ops",
+      "model": "auto",
+      "runs": 2,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.20296,
+      "wall_s": 17.95,
+      "tool_calls": 2
+    },
+    {
+      "agent": "git-ops",
+      "model": "claude-sonnet-5.5",
+      "runs": 2,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.377205,
+      "wall_s": 15.7,
+      "tool_calls": 3
+    },
+    {
+      "agent": "git-ops",
+      "model": "claude-haiku-5.5",
+      "runs": 2,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.0258,
+      "wall_s": 19.950000000000003,
+      "tool_calls": 3.5
+    },
+    {
+      "agent": "git-ops",
+      "model": "amazon-ergo",
+      "runs": 2,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.6931050000000001,
+      "wall_s": 28.1,
+      "tool_calls": 6
+    },
+    {
+      "agent": "git-ops",
+      "model": "minimax-m2.5",
+      "runs": 2,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.423215,
+      "wall_s": 52.25,
+      "tool_calls": 5
+    },
+    {
+      "agent": "aws-ops",
+      "model": "gpt-5.6-luna",
+      "runs": 2,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.23035499999999998,
+      "wall_s": 16.950000000000003,
+      "tool_calls": 2
+    },
+    {
+      "agent": "aws-ops",
+      "model": "glm-5",
+      "runs": 2,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.337895,
+      "wall_s": 12.649999999999999,
+      "tool_calls": 1
+    },
+    {
+      "agent": "aws-ops",
+      "model": "auto",
+      "runs": 1,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.09324,
+      "wall_s": 7.3,
+      "tool_calls": 0
+    },
+    {
+      "agent": "aws-ops",
+      "model": "qwen3-coder-next",
+      "runs": 3,
+      "quality": 0.6666666666666666,
+      "pass_rate": 0.6666666666666666,
+      "credits": 0.034183333333333336,
+      "wall_s": 11.033333333333333,
+      "tool_calls": 0.6666666666666666
+    },
+    {
+      "agent": "aws-ops",
+      "model": "claude-sonnet-5.5",
+      "runs": 1,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.14381,
+      "wall_s": 12.4,
+      "tool_calls": 0
+    },
+    {
+      "agent": "aws-ops",
+      "model": "amazon-ergo",
+      "runs": 2,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 1.160825,
+      "wall_s": 46.05,
+      "tool_calls": 6.5
+    },
+    {
+      "agent": "aws-ops",
+      "model": "claude-haiku-5.5",
+      "runs": 2,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.016454999999999997,
+      "wall_s": 11.55,
+      "tool_calls": 1
+    },
+    {
+      "agent": "aws-ops",
+      "model": "minimax-m2.5",
+      "runs": 2,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.11754500000000001,
+      "wall_s": 11.600000000000001,
+      "tool_calls": 0.5
+    }
+  ],
+  "picks": {
+    "explorer": {
+      "agent": "explorer",
+      "model": "qwen3-coder-next",
+      "runs": 4,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.07263750000000001,
+      "wall_s": 29.9,
+      "tool_calls": 6.25,
+      "weak": false,
+      "best_quality": 1.0,
+      "runner_up": "gpt-5.6-luna"
+    },
+    "researcher": {
+      "agent": "researcher",
+      "model": "claude-haiku-5.5",
+      "runs": 4,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.0283225,
+      "wall_s": 11.4,
+      "tool_calls": 2.25,
+      "weak": false,
+      "best_quality": 1.0,
+      "runner_up": "qwen3-coder-next"
+    },
+    "coder": {
+      "agent": "coder",
+      "model": "claude-haiku-5.5",
+      "runs": 3,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.04213666666666667,
+      "wall_s": 22.3,
+      "tool_calls": 6,
+      "weak": false,
+      "best_quality": 1.0,
+      "runner_up": "qwen3-coder-next"
+    },
+    "tester": {
+      "agent": "tester",
+      "model": "qwen3-coder-next",
+      "runs": 2,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.10863,
+      "wall_s": 23.65,
+      "tool_calls": 5,
+      "weak": false,
+      "best_quality": 1.0,
+      "runner_up": "gpt-5.6-luna"
+    },
+    "reviewer": {
+      "agent": "reviewer",
+      "model": "claude-haiku-5.5",
+      "runs": 3,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.023453333333333333,
+      "wall_s": 11.166666666666666,
+      "tool_calls": 1.3333333333333333,
+      "weak": false,
+      "best_quality": 1.0,
+      "runner_up": "qwen3-coder-next"
+    },
+    "doc-writer": {
+      "agent": "doc-writer",
+      "model": "claude-haiku-5.5",
+      "runs": 3,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.04321,
+      "wall_s": 26.200000000000003,
+      "tool_calls": 7.666666666666667,
+      "weak": false,
+      "best_quality": 1.0,
+      "runner_up": "minimax-m2.5"
+    },
+    "git-ops": {
+      "agent": "git-ops",
+      "model": "claude-haiku-5.5",
+      "runs": 2,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.0258,
+      "wall_s": 19.950000000000003,
+      "tool_calls": 3.5,
+      "weak": false,
+      "best_quality": 1.0,
+      "runner_up": "auto"
+    },
+    "aws-ops": {
+      "agent": "aws-ops",
+      "model": "claude-haiku-5.5",
+      "runs": 2,
+      "quality": 1.0,
+      "pass_rate": 1,
+      "credits": 0.016454999999999997,
+      "wall_s": 11.55,
+      "tool_calls": 1,
+      "weak": false,
+      "best_quality": 1.0,
+      "runner_up": "auto"
+    }
+  }
+}

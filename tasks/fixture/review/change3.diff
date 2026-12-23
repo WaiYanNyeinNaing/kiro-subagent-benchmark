@@ -1,0 +1,10 @@
+diff --git a/app/users.py b/app/users.py
+index 4334c24..3b5b4ec 100644
+--- a/app/users.py
++++ b/app/users.py
+@@ -9,4 +9,5 @@ def register_user(email: str, name: str) -> dict:
+ 
+ 
+ def display_name(user: dict) -> str:
++    """Return the user's name in title case, e.g. 'ann lee' -> 'Ann Lee'."""
+     return user["name"].title()

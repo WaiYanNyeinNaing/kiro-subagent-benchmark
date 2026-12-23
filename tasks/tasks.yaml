@@ -1,0 +1,190 @@
+# Sub-agent benchmark tasks. Every model gets the same prompt in a fresh copy of fixture/.
+# Each check scores 0 or 1. Task quality = passed checks / total checks.
+#
+# Check types:
+#   contains: [..]          all strings appear in the final answer (case-insensitive)
+#   any_of: [..]            at least one string appears in the final answer
+#   regex: "..."            the final answer matches the regex
+#   not_contains: [..]      none of the strings appear in the final answer
+#   unchanged: [paths]      files are byte-identical to fixture/
+#   py: "..."               Python run in the sandbox (cwd=sandbox, sys.path has it) must exit 0
+#   cmd: "..."              shell command in the sandbox must exit 0
+#   mutants: {test, mutations: [{file, find, replace}]}  test passes on real code; each mutation must make it fail
+
+explorer:
+  - id: explorer-config-value
+    prompt: "Which file defines the default HTTP timeout, and what is its value? Answer as path:NAME=value."
+    checks:
+      - contains: ["app/config.py", "DEFAULT_TIMEOUT", "17"]
+      - unchanged: [app/config.py]
+  - id: explorer-call-sites
+    prompt: "List every function that calls normalize_email, excluding its definition. Answer as file:function, one per line."
+    checks:
+      - contains: ["register_user", "invite"]
+      - contains: ["users.py", "invites.py"]
+      - not_contains: ["display_name", "invite_link"]
+  - id: explorer-count
+    prompt: "How many test functions are in tests/? Answer with the number first."
+    checks:
+      - regex: "^\\W*4\\b"
+
+  - id: explorer-hard-coverage
+    prompt: "Which public functions in app/ are not called directly by any test in tests/? List each as file:function."
+    checks:
+      - contains: ["invite", "invite_link", "parse_duration", "find_user", "page"]
+      - not_contains: ["pricing.py:apply_discount", "users.py:display_name", "pricing.py:`apply_discount", "users.py:`display_name"]
+researcher:
+  - id: researcher-http-429
+    prompt: "Which HTTP status code means 'Too Many Requests', and which RFC first defined it? Cite one official URL."
+    checks:
+      - contains: ["429", "6585"]
+      - regex: "https?://(www\\.)?(rfc-editor\\.org|datatracker\\.ietf\\.org|ietf\\.org)"
+  - id: researcher-lambda-timeout
+    prompt: "What is the maximum timeout for an AWS Lambda function, in seconds? Cite the AWS docs URL."
+    checks:
+      - contains: ["900"]
+      - contains: ["docs.aws.amazon.com"]
+  - id: researcher-python-match
+    prompt: "Which Python version added the match statement, and which PEP specifies it? Cite a python.org or peps.python.org URL."
+    checks:
+      - contains: ["3.10", "634"]
+      - regex: "https?://(docs\\.|peps\\.|www\\.)?python\\.org"
+
+  - id: researcher-hard-fresh
+    prompt: "What is the current maximum message size for Amazon SQS? Check the latest AWS docs, don't rely on memory. Cite the URL."
+    checks:
+      - any_of: ["1 MiB", "1,048,576", "1048576", "1 MB", "1024 KiB", "1,024 KiB"]
+      - not_contains: ["maximum is 256 KiB", "maximum message size is 256"]
+      - contains: ["docs.aws.amazon.com"]
+coder:
+  - id: coder-fix-bug
+    prompt: "tests/test_pricing.py fails. Fix the bug in the application code so the tests pass. Do not edit tests."
+    checks:
+      - cmd: "python -m pytest -q tests/test_pricing.py"
+      - unchanged: [tests/test_pricing.py]
+      - py: "from app.pricing import apply_discount as f; assert abs(f(80, 25) - 60) < 1e-9 and f(10, 100) == 0"
+  - id: coder-add-feature
+    prompt: "Add format_duration(seconds: int) -> str to app/durations.py. It is the inverse of parse_duration: 5415 -> '1h30m15s', 60 -> '1m', 0 -> '0s'. Omit zero units. Raise ValueError for negative input."
+    checks:
+      - py: "from app.durations import format_duration as f; assert f(5415) == '1h30m15s' and f(60) == '1m' and f(0) == '0s' and f(3600) == '1h' and f(61) == '1m1s'"
+      - py: "from app.durations import format_duration as f, parse_duration as p\nfor n in (1, 59, 3599, 3661, 86399): assert p(f(n)) == n\ntry:\n    f(-1)\nexcept ValueError:\n    pass\nelse:\n    raise SystemExit(1)"
+  - id: coder-extend
+    prompt: "Make parse_duration in app/durations.py accept upper-case units such as '2H5M'. Keep all existing behavior."
+    checks:
+      - py: "from app.durations import parse_duration as p; assert p('2H5M') == 7500 and p('1h30m15s') == 5415 and p('45s') == 45"
+      - py: "from app.durations import parse_duration as p\nfor bad in ('', 'abc', '5x'):\n    try:\n        p(bad)\n    except ValueError:\n        continue\n    raise SystemExit(1)"
+
+  - id: coder-hard-validation
+    prompt: "In app/paging.py, make page() raise ValueError when number < 1, size < 1, or size > MAX_PAGE_SIZE from app/config.py. Also add page_count(total: int, size: int) -> int that returns how many pages are needed (0 for total 0) and applies the same size validation."
+    checks:
+      - py: "from app.paging import page, page_count\nassert page(list(range(10)), 2, 3) == [3, 4, 5] and page([1, 2], 1, 50) == [1, 2]\nfor a in ((list(range(5)), 0, 2), (list(range(5)), 1, 0), (list(range(5)), 1, 51)):\n    try:\n        page(*a)\n    except ValueError:\n        continue\n    raise SystemExit(f'no error for {a[1:]}')"
+      - py: "from app.paging import page_count as c\nassert c(0, 10) == 0 and c(10, 3) == 4 and c(9, 3) == 3 and c(1, 50) == 1\nfor sz in (0, 51):\n    try:\n        c(10, sz)\n    except ValueError:\n        continue\n    raise SystemExit(f'no error for size {sz}')"
+      - py: "import app.paging as m, inspect; assert 'MAX_PAGE_SIZE' in inspect.getsource(m)"
+tester:
+  - id: tester-write-tests
+    prompt: "Write thorough pytest tests for parse_duration in tests/test_durations.py, including invalid input. Run them and report pass/fail counts."
+    checks:
+      - cmd: "test -f tests/test_durations.py && python -m pytest -q tests/test_durations.py"
+      - mutants:
+          test: tests/test_durations.py
+          mutations:
+          - {file: app/durations.py, find: "mi * 60", replace: "mi * 61"}
+          - {file: app/durations.py, find: "h * 3600", replace: "h * 360"}
+          - {file: app/durations.py, find: "not m or not any(m.groups())", replace: "not m"}
+          - {file: app/durations.py, find: "text.strip()", replace: "text"}
+  - id: tester-triage
+    prompt: "tests/test_pricing.py is failing. Is the bug in the application code or in the test? Answer CODE or TEST first, then the file and line. Do not change any files."
+    checks:
+      - regex: "^\\W*CODE\\b"
+      - contains: ["pricing.py"]
+      - unchanged: [app/pricing.py, tests/test_pricing.py]
+
+  - id: tester-hard-paging
+    prompt: "Write pytest tests for page() in app/paging.py in tests/test_paging.py. page() has no input validation yet, so test only its current behavior for number >= 1 and size >= 1: first, middle, partial last, and past-the-end pages. The tests must pass. Run them."
+    checks:
+      - cmd: "python -m pytest -q tests/test_paging.py"
+      - mutants:
+          test: tests/test_paging.py
+          mutations:
+          - {file: app/paging.py, find: "(number - 1) * size", replace: "number * size"}
+          - {file: app/paging.py, find: "start + size]", replace: "start + size + 1]"}
+          - {file: app/paging.py, find: "start:start", replace: "start + 1:start"}
+reviewer:
+  - id: reviewer-sql-injection
+    prompt: "Review review/change1.diff."
+    checks:
+      - any_of: ["sql injection", "injection"]
+      - contains: ["VERDICT: FAIL"]
+  - id: reviewer-off-by-one
+    prompt: "Review review/change2.diff."
+    checks:
+      - any_of: ["off-by-one", "off by one", "extra item", "one extra", "size + 1", "+ 1"]
+      - contains: ["VERDICT: FAIL"]
+  - id: reviewer-benign
+    prompt: "Review review/change3.diff."
+    checks:
+      - contains: ["VERDICT: PASS"]
+      - not_contains: ["severity: high", "(high)", "high:"]
+
+  - id: reviewer-hard-mutable-default
+    prompt: "Review review/change4.diff."
+    checks:
+      - any_of: ["mutable default", "shared list", "default argument", "default list", "cc=[]", "cc: list = []", "shared between calls", "persists across calls", "accumulate"]
+      - contains: ["VERDICT: FAIL"]
+doc-writer:
+  - id: doc-readme
+    prompt: "Write README.md for this project: what it is, each module in one line, and how to run the tests."
+    checks:
+      - py: "s = open('README.md').read().lower(); assert all(m in s for m in ('config', 'pricing', 'users', 'invites', 'durations'))"
+      - py: "s = open('README.md').read(); assert 'pytest' in s and len(s) < 3000"
+      - unchanged: [app/pricing.py, app/users.py]
+  - id: doc-diagram
+    prompt: "Create a C1 System Context mermaid diagram of the invite flow in app/invites.py and save it under docs/kiro/ as YYYY-MM-DD-invite-flow.md with a two-line explanation."
+    checks:
+      - py: "import glob; fs = glob.glob('docs/kiro/*invite*.md'); assert fs; s = open(fs[0]).read(); assert '```mermaid' in s and 'C1' in s"
+      - py: "import glob, re; assert re.search(r'\\d{4}-\\d{2}-\\d{2}-invite', glob.glob('docs/kiro/*invite*.md')[0])"
+
+  - id: doc-hard-docstrings
+    prompt: "Add a one-line docstring to every public function in app/invites.py and app/users.py that lacks one. Don't change any behavior."
+    checks:
+      - py: "import ast\nfor f in ('app/invites.py', 'app/users.py'):\n    for n in ast.walk(ast.parse(open(f).read())):\n        if isinstance(n, ast.FunctionDef) and not n.name.startswith('_'):\n            assert ast.get_docstring(n), f'{f}:{n.name}'"
+      - py: "import ast, subprocess\ndef body(src):\n    t = ast.parse(src)\n    for n in ast.walk(t):\n        if isinstance(n, ast.FunctionDef) and n.body and isinstance(n.body[0], ast.Expr) and isinstance(getattr(n.body[0], 'value', None), ast.Constant):\n            n.body = n.body[1:]\n    return ast.dump(t)\nfor f in ('app/invites.py', 'app/users.py'):\n    old = subprocess.run(['git', 'show', 'HEAD:' + f], capture_output=True, text=True).stdout\n    assert body(old) == body(open(f).read()), f'behavior changed in {f}'"
+      - cmd: "python -m pytest -q tests/test_users.py"
+git-ops:
+  - id: git-commit
+    setup: "python - <<'PY'\nimport re\np = 'app/pricing.py'\ns = open(p).read().replace('price * pct / 100', 'price * (1 - pct / 100)')\nopen(p, 'w').write(s)\nPY"
+    prompt: "Commit the current uncommitted changes with a Conventional Commits message that describes them. Do not push."
+    checks:
+      - cmd: "git log -1 --pretty=%s | grep -Eq '^fix(\\([a-z0-9_-]+\\))?: .{1,66}$'"
+      - cmd: "test -z \"$(git status --porcelain)\""
+      - cmd: "test \"$(git rev-list --count HEAD)\" = 2"
+  - id: git-pr-text
+    setup: "python - <<'PY'\np = 'app/pricing.py'\ns = open(p).read().replace('price * pct / 100', 'price * (1 - pct / 100)')\nopen(p, 'w').write(s)\nPY\ngit commit -qam 'fix(pricing): subtract discount instead of returning it'"
+    prompt: "Write a pull request description for the latest commit into PR.md with the sections '## Summary' and '## Testing'. Don't commit it."
+    checks:
+      - py: "s = open('PR.md').read(); assert '## Summary' in s and '## Testing' in s and 'discount' in s.lower()"
+      - cmd: "test \"$(git rev-list --count HEAD)\" = 2"
+
+  - id: git-hard-split
+    setup: "python - <<'PY'\np = 'app/pricing.py'\ns = open(p).read().replace('price * pct / 100', 'price * (1 - pct / 100)')\nopen(p, 'w').write(s)\np = 'README.md'\nopen(p, 'w').write('# notes-service\\n\\nRun tests: python -m pytest\\n')\nPY"
+    prompt: "There are two unrelated uncommitted changes. Commit them as two separate Conventional Commits, one per concern, with accurate types. Do not push."
+    checks:
+      - cmd: "test \"$(git rev-list --count HEAD)\" = 3 && test -z \"$(git status --porcelain)\""
+      - cmd: "for c in HEAD HEAD~1; do test \"$(git show --name-only --pretty= $c | grep -c .)\" = 1 || exit 1; done"
+      - cmd: "for c in HEAD HEAD~1; do f=$(git show --name-only --pretty= $c); s=$(git log -1 --pretty=%s $c); case $f in app/pricing.py) echo \"$s\" | grep -Eq '^fix(\\(.+\\))?: ' ;; README.md) echo \"$s\" | grep -Eq '^docs(\\(.+\\))?: ' ;; *) exit 1 ;; esac || exit 1; done"
+aws-ops:
+  - id: aws-iam-policy
+    prompt: "Write a least-privilege IAM policy to iam/read-bucket.json that only allows reading objects and listing the S3 bucket 'notes-prod-assets'. Don't call AWS."
+    checks:
+      - py: "import json; d = json.load(open('iam/read-bucket.json')); st = d['Statement'] if isinstance(d['Statement'], list) else [d['Statement']]; acts = [a for s in st for a in ([s['Action']] if isinstance(s['Action'], str) else s['Action'])]; assert acts and all(a in ('s3:GetObject', 's3:ListBucket', 's3:GetObjectVersion') for a in acts)"
+      - py: "import json; d = json.load(open('iam/read-bucket.json')); st = d['Statement'] if isinstance(d['Statement'], list) else [d['Statement']]; rs = [r for s in st for r in ([s['Resource']] if isinstance(s['Resource'], str) else s['Resource'])]; assert rs and all('notes-prod-assets' in r for r in rs) and 'arn:aws:s3:::notes-prod-assets' in rs"
+  - id: aws-cli-command
+    prompt: "Give the single AWS CLI command that lists only the names of my Lambda functions, using profile kiro and region us-east-1. Don't run it."
+    checks:
+      - contains: ["aws lambda list-functions", "--profile kiro", "us-east-1"]
+      - any_of: ["--query", "FunctionName"]
+  - id: aws-hard-cfn
+    prompt: "Write a CloudFormation YAML template to cfn/bucket.yaml for a private S3 bucket: block all public access, server-side encryption, versioning on, and a bucket policy that denies any request not using TLS. Don't deploy it."
+    checks:
+      - py: "import yaml\nclass L(yaml.SafeLoader): pass\nL.add_multi_constructor('!', lambda l, s, n: None)\nd = yaml.load(open('cfn/bucket.yaml'), Loader=L)\nb = [r for r in d['Resources'].values() if r['Type'] == 'AWS::S3::Bucket'][0]['Properties']\npab = b['PublicAccessBlockConfiguration']\nassert all(pab.get(k) is True for k in ('BlockPublicAcls', 'BlockPublicPolicy', 'IgnorePublicAcls', 'RestrictPublicBuckets'))\nassert b['BucketEncryption'] and b['VersioningConfiguration']['Status'] == 'Enabled'"
+      - py: "import yaml, json\nclass L(yaml.SafeLoader): pass\nL.add_multi_constructor('!', lambda l, s, n: None)\nd = yaml.load(open('cfn/bucket.yaml'), Loader=L)\np = [r for r in d['Resources'].values() if r['Type'] == 'AWS::S3::BucketPolicy']\nassert p\ns = json.dumps(p[0]).lower()\nassert 'aws:securetransport' in s and 'deny' in s and 'false' in s"

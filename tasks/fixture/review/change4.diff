@@ -1,0 +1,17 @@
+diff --git a/app/invites.py b/app/invites.py
+index ea73a63..803ea87 100644
+--- a/app/invites.py
++++ b/app/invites.py
+@@ -1,8 +1,10 @@
+ from app.users import normalize_email
+ 
+ 
+-def invite(email: str, team: str) -> dict:
+-    return {"to": normalize_email(email), "team": team}
++def invite(email: str, team: str, cc: list = []) -> dict:
++    """Invite `email` to `team`, copying anyone in `cc`."""
++    cc.append("admin@example.com")
++    return {"to": normalize_email(email), "team": team, "cc": cc}
+ 
+ 
+ def invite_link(team: str) -> str:

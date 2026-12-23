@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+.pytest_cache/
+results/*/raw/
+*.log
+.DS_Store
+.kiro/
+docs/kiro/*handoff*
+results/*/results.jsonl
+results/*/run.json
+results/*/summary.csv
+.env
+*.pyc
+scripts/aws/
+scripts/kiro/
+docs/aws-setup.md
+docs/BRAND.md

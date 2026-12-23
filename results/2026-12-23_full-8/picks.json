@@ -1,0 +1,10 @@
+{
+  "explorer": "qwen3-coder-next",
+  "researcher": "claude-haiku-5.5",
+  "coder": "claude-haiku-5.5",
+  "tester": "qwen3-coder-next",
+  "reviewer": "claude-haiku-5.5",
+  "doc-writer": "claude-haiku-5.5",
+  "git-ops": "claude-haiku-5.5",
+  "aws-ops": "claude-haiku-5.5"
+}
